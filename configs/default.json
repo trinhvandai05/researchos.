@@ -1,0 +1,15 @@
+{
+  "recursive": true,
+  "write_markdown": true,
+  "resume": true,
+  "fallback_policy": "auto",
+  "marker_mode": "fast",
+  "marker_disable_ocr": true,
+  "quality_thresholds": {
+    "min_nonempty_page_ratio": 0.90,
+    "min_average_chars_per_nonempty_page": 40.0,
+    "max_replacement_char_ratio": 0.005,
+    "max_repeated_line_ratio": 0.45,
+    "pass_score": 0.80
+  }
+}

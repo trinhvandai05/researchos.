@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "researchos-pdf-phase1"
+version = "0.1.0"
+description = "Phase 1 PDF discovery, validation, layout-aware extraction, quality gates, and canonical corpus export for ResearchOS."
+readme = "README.md"
+requires-python = ">=3.10,<3.14"
+license = {text = "MIT"}
+authors = [{name = "ResearchOS"}]
+dependencies = [
+  "pymupdf==1.28.0",
+  "pymupdf4llm==1.28.0",
+  "pydantic>=2.10,<3",
+  "typer>=0.16,<1",
+  "rich>=13.9,<15"
+]
+
+[project.optional-dependencies]
+marker = ["marker-pdf==2.0.0"]
+dev = [
+  "pytest>=8.3,<10",
+  "pytest-cov>=6,<8"
+]
+
+[project.scripts]
+researchos-pdf = "researchos_pdf_phase1.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/researchos_pdf_phase1"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["researchos_pdf_phase1"]
+branch = true

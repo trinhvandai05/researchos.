@@ -1,0 +1,2 @@
+-r requirements.txt
+marker-pdf==2.0.0
